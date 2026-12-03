@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feliz Cumpleaños</title>
+
+  <!-- Tipografías: script elegante para título, plumón para Polaroids y sans limpia -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Lienzo sutil para destellos y confeti pastel -->
+  <canvas id="sky-particles" aria-hidden="true"></canvas>
+
+  <!-- Nubes flotantes decorativas de fondo -->
+  <div class="clouds-layer" aria-hidden="true">
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="cloud cloud-3"></div>
+  </div>
+
+  <!-- Capa de fondo donde aparecen las fotos Polaroid sacadas con cámara -->
+  <div id="polaroid-bg-layer" class="polaroid-bg-layer" aria-live="polite"></div>
+
+  <!-- Flash breve de cámara al sacar un recuerdo -->
+  <div id="camera-flash" class="camera-flash" aria-hidden="true"></div>
+
+  <!-- Mensaje y corazones de reacción cariñosa al terminar los recuerdos -->
+  <div id="love-surge-overlay" class="love-surge-overlay" role="status" aria-live="polite" hidden>
+    <div id="love-hearts-rain" class="love-hearts-rain" aria-hidden="true"></div>
+    <div class="love-surge-card">
+      <div class="love-hearts" aria-hidden="true">♡ ✦ ♡</div>
+      <p class="love-surge-text">TE QUIERO MUCHISIMO ME ENCANTAS!!</p>
+      <div class="love-hearts" aria-hidden="true">♡ ✦ ♡</div>
+    </div>
+  </div>
+
+  <!-- Vista única inicial sin necesidad de hacer scroll -->
+  <main class="single-screen">
+    <header class="hero-header">
+      <h1 class="hero-title">
+        <span class="title-script">Feliz Cumpleaños</span>
+      </h1>
+      <p class="birthday-date">04/12/2026</p>
+
+      <div class="memories-wrap">
+        <button id="memories-btn" class="wish-btn" type="button">
+          <span>Recuerdos</span>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+            <circle cx="12" cy="13" r="4" />
+          </svg>
+        </button>
+
+        <div id="memories-floating-note" class="memories-floating-note" role="status" aria-live="polite" hidden>
+          Hay que hacer mas recuerdos jiji TKM FRESITA
+        </div>
+      </div>
+    </header>
+
+    <!-- Vuelo animado: Chile -> Japón (7 min) -> Corea (3 min) -->
+    <section class="flight-card" aria-label="Vuelo de cumpleaños de Chile a Japón y Corea">
+      <div class="flight-hud">
+        <p class="hud-dream">Hay que cumplir nuestro sueño de viajar juntos!!</p>
+      </div>
+
+      <div class="flight-stage">
+        <svg
+          id="flight-svg"
+          viewBox="0 0 1000 390"
+          preserveAspectRatio="xMidYMid meet"
+          role="img"
+          aria-label="Animación de avión viajando desde Chile hacia Japón y Corea"
+        >
+          <defs>
+            <linearGradient id="skyStageGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#f8fcff" />
+              <stop offset="55%" stop-color="#eaf5ff" />
+              <stop offset="100%" stop-color="#d9eeff" />
+            </linearGradient>
+
+            <linearGradient id="trailGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#9ad0f5" stop-opacity="0.25" />
+              <stop offset="50%" stop-color="#6bb8f0" stop-opacity="0.85" />
+              <stop offset="100%" stop-color="#489ee3" stop-opacity="1" />
+            </linearGradient>
+
+            <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur stdDeviation="4" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+
+            <filter id="planeShadow" x="-40%" y="-40%" width="180%" height="180%">
+              <feDropShadow dx="0" dy="8" stdDeviation="5" flood-color="#5aa4dc" flood-opacity="0.32" />
+            </filter>
+          </defs>
+
+          <!-- Fondo suave celeste pastel -->
+          <rect x="0" y="0" width="1000" height="390" rx="22" fill="url(#skyStageGrad)" />
+
+          <!-- Líneas sutiles de mapa -->
+          <g stroke="#b9dcf7" stroke-width="1" stroke-dasharray="4 8" opacity="0.55">
+            <line x1="40" y1="98" x2="960" y2="98" />
+            <line x1="40" y1="195" x2="960" y2="195" />
+            <line x1="40" y1="292" x2="960" y2="292" />
+            <line x1="250" y1="28" x2="250" y2="362" />
+            <line x1="500" y1="28" x2="500" y2="362" />
+            <line x1="750" y1="28" x2="750" y2="362" />
+          </g>
+
+          <!-- Silueta minimalista de Chile -->
+          <g opacity="0.88">
+            <path
+              d="M115,205 C128,210 132,232 126,256 C121,278 118,302 125,325 C132,348 122,362 114,352 C105,340 103,314 104,288 C105,262 102,222 115,205 Z"
+              fill="#ffffff"
+              stroke="#b5dcf9"
+              stroke-width="2"
+            />
+            <path d="M114,230 L120,244 L111,258 L119,275" fill="none" stroke="#cbe6fb" stroke-width="1.5" stroke-linecap="round" />
+          </g>
+
+          <!-- Silueta minimalista de Japón -->
+          <g opacity="0.92">
+            <path
+              d="M662,118 C676,105 690,110 688,125 C685,140 668,156 648,164 C636,169 628,158 637,148 C647,137 654,125 662,118 Z"
+              fill="#ffffff"
+              stroke="#b5dcf9"
+              stroke-width="2"
+            />
+            <path
+              d="M676,85 C685,78 696,84 692,95 C687,103 674,102 673,93 Z"
+              fill="#ffffff"
+              stroke="#b5dcf9"
+              stroke-width="2"
+            />
+          </g>
+
+          <!-- Silueta minimalista de Corea -->
+          <g opacity="0.92">
+            <path
+              d="M848,132 C862,125 874,137 872,155 C870,173 862,189 850,191 C839,192 835,175 838,159 C840,145 841,135 848,132 Z"
+              fill="#ffffff"
+              stroke="#b5dcf9"
+              stroke-width="2"
+            />
+          </g>
+
+          <!-- Nubes suaves dentro del cielo -->
+          <g fill="#ffffff" opacity="0.75">
+            <path d="M265,120 Q277,105 293,111 Q307,101 319,114 Q333,116 329,129 L263,129 Q255,122 265,120 Z" />
+            <path d="M475,250 Q487,234 504,240 Q518,230 532,244 Q545,246 541,259 L472,259 Q465,252 475,250 Z" />
+            <path d="M745,235 Q756,222 770,228 Q783,219 794,231 Q805,233 801,243 L743,243 Q737,237 745,235 Z" />
+          </g>
+
+          <!-- Ruta guía punteada -->
+          <path
+            id="flight-guide-path"
+            d="M 118 280 C 260 88, 480 65, 662 138 C 735 166, 785 90, 855 156"
+            fill="none"
+            stroke="#b7dcf8"
+            stroke-width="3"
+            stroke-dasharray="7 9"
+            stroke-linecap="round"
+          />
+
+          <!-- Estela luminosa que sigue al avión -->
+          <path
+            id="flight-trail-path"
+            d="M 118 280 C 260 88, 480 65, 662 138 C 735 166, 785 90, 855 156"
+            fill="none"
+            stroke="url(#trailGrad)"
+            stroke-width="4"
+            stroke-linecap="round"
+            filter="url(#softGlow)"
+          />
+
+          <!-- Marcador 1: Chile -->
+          <g class="stop-pin is-active" data-stop="chile" transform="translate(118, 280)">
+            <circle class="pin-pulse" r="20" fill="#7fc4f5" opacity="0.25" />
+            <circle class="pin-outer" r="10" fill="#ffffff" stroke="#5daee8" stroke-width="3" />
+            <circle class="pin-core" r="4" fill="#5daee8" />
+            <g transform="translate(0, 31)">
+              <rect x="-48" y="-12" width="96" height="26" rx="13" fill="#ffffff" stroke="#c3e3fb" stroke-width="1.5" />
+              <text text-anchor="middle" y="5" class="pin-label">Chile</text>
+            </g>
+          </g>
+
+          <!-- Marcador 2: Japón -->
+          <g class="stop-pin" data-stop="japon" transform="translate(662, 138)">
+            <circle class="pin-pulse" r="20" fill="#7fc4f5" opacity="0.25" />
+            <circle class="pin-outer" r="10" fill="#ffffff" stroke="#5daee8" stroke-width="3" />
+            <circle class="pin-core" r="4" fill="#5daee8" />
+            <g transform="translate(0, -32)">
+              <rect x="-48" y="-13" width="96" height="26" rx="13" fill="#ffffff" stroke="#c3e3fb" stroke-width="1.5" />
+              <text text-anchor="middle" y="4" class="pin-label">Japón</text>
+            </g>
+          </g>
+
+          <!-- Marcador 3: Corea -->
+          <g class="stop-pin" data-stop="corea" transform="translate(855, 156)">
+            <circle class="pin-pulse" r="20" fill="#7fc4f5" opacity="0.25" />
+            <circle class="pin-outer" r="10" fill="#ffffff" stroke="#5daee8" stroke-width="3" />
+            <circle class="pin-core" r="4" fill="#5daee8" />
+            <g transform="translate(0, 31)">
+              <rect x="-48" y="-12" width="96" height="26" rx="13" fill="#ffffff" stroke="#c3e3fb" stroke-width="1.5" />
+              <text text-anchor="middle" y="5" class="pin-label">Corea</text>
+            </g>
+          </g>
+
+          <!-- Avión SVG -->
+          <g id="airplane" filter="url(#planeShadow)" transform="translate(118, 280)">
+            <line x1="-28" y1="-4" x2="-15" y2="-4" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.85" />
+            <line x1="-28" y1="4" x2="-15" y2="4" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.85" />
+            <path
+              d="M22,0 C22,3 14,5 5,5 L-5,18 L-11,18 L-5,5 L-15,4 L-20,10 L-24,10 L-20,1.5 L-22,0 L-20,-1.5 L-24,-10 L-20,-10 L-15,-4 L-5,-5 L-11,-18 L-5,-18 L5,-5 C14,-5 22,-3 22,0 Z"
+              fill="#ffffff"
+              stroke="#499de0"
+              stroke-width="2"
+              stroke-linejoin="round"
+            />
+            <path d="M12,-1.8 C15,-1.2 15,1.2 12,1.8 L9,1.8 L9,-1.8 Z" fill="#7ec4f5" />
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <p class="bottom-love-note">
+      Te quiero mucho mi fresita hermosa me encantaaaas &lt;3
+    </p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
